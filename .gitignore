@@ -1,0 +1,5 @@
+build/
+*.exe
+results/*.tmp
+
+.env
