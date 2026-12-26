@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build
+      - run: cmake --build build --parallel
       - run: ctest --test-dir build --output-on-failure
-      - run: ./build/cache_bench
+      - run: ./build/cache_bench --all --len 10000 --seeds 3 --out-dir /tmp/ceb_ci
+      - run: ./build/cache_bench --trace data/sample_arc_trace.txt --cap 16 --json
+      - run: python3 scripts/generate_charts.py

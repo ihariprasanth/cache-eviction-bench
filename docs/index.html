@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cache Eviction Lab — SIEVE, S3-FIFO, ARC, W-TinyLFU &amp; Belady OPT</title>
+  <meta name="description" content="Interactive C++20 cache eviction research lab comparing FIFO, LRU, Clock, 2Q, ARC, S3-FIFO, W-TinyLFU, SIEVE (NSDI 2024), and Belady OPT (1966)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>CACHE EVICTION LAB <span class="ver">v2.0</span></div>
+      <nav class="nav">
+        <a href="#simulator">Simulator</a>
+        <a href="#charts">Benchmarks</a>
+        <a href="#threads">Concurrency</a>
+        <a href="#tables">Raw Data</a>
+        <a href="https://github.com/ihariprasanth/cache-eviction-bench" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">C++20 Systems Research · USENIX NSDI 2024 · ACM SOSP 2023 · FAST 2003 · IBM 1966</p>
+        <h1>Interactive Cache Eviction<br /><span class="accent">Research Benchmark</span></h1>
+        <p class="lead">
+          Step through live eviction mechanics side-by-side and inspect real multi-seed C++20 benchmark results across
+          <strong>9 eviction policies</strong>, variable object sizes with TTL expiration, and multi-threaded lock contention.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">FIFO</span>
+          <span class="pill">LRU</span>
+          <span class="pill">Clock</span>
+          <span class="pill">2Q</span>
+          <span class="pill">ARC</span>
+          <span class="pill">S3-FIFO</span>
+          <span class="pill">W-TinyLFU</span>
+          <span class="pill hot">SIEVE (NSDI '24)</span>
+          <span class="pill opt">Belady OPT</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Live Step-by-Step Simulation</p>
+            <h2>Eviction Mechanics Simulator</h2>
+          </div>
+          <p class="sec-note">Watch <strong>SIEVE's moving hand</strong>, <strong>LRU's MRU reordering</strong>, and <strong>Belady OPT's future oracle</strong> react to the same stream.</p>
+        </div>
+
+        <div class="sim-controls card">
+          <div class="ctrl-group">
+            <label for="presetSelect">Workload Preset</label>
+            <select id="presetSelect">
+              <option value="scan">Scan Pollution (Hot + Sequential Scan)</option>
+              <option value="classic">Classic Belady Trap (1,2,3,4,1,2,5...)</option>
+              <option value="zipf">Skewed Hot Set (Zipf-like)</option>
+              <option value="shift">Abrupt Working-Set Shift</option>
+              <option value="custom">Custom Key Sequence</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="capSlider">Capacity: <strong id="capValue">4</strong> slots</label>
+            <input id="capSlider" type="range" min="3" max="8" value="4" />
+          </div>
+          <div class="ctrl-group wide">
+            <label for="seqInput">Request Sequence (comma/space separated)</label>
+            <input id="seqInput" type="text" />
+          </div>
+          <div class="ctrl-actions">
+            <button type="button" id="btnStepBack" class="btn">← Back</button>
+            <button type="button" id="btnPlay" class="btn btn-primary">Play ▶</button>
+            <button type="button" id="btnStepFwd" class="btn">Step →</button>
+            <button type="button" id="btnReset" class="btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="stream-bar card">
+          <div class="stream-meta">
+            <span>Step <strong id="stepNum">0</strong> / <span id="stepTotal">0</span></span>
+            <span id="currentReqBadge" class="req-badge">Ready</span>
+          </div>
+          <div id="streamTokens" class="stream-tokens"></div>
+        </div>
+
+        <div id="simGrid" class="sim-grid"></div>
+      </div>
+    </section>
+
+    <section id="charts" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Real C++20 Measurements (GCC 16.2.0 Release)</p>
+            <h2>Miss Ratio Curves &amp; Size/TTL Charts</h2>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab active" data-chart="mrc_zipf.svg" data-caption="Skewed Zipf(0.9) workload (30,000 reqs × 5 seeds, mean ± 95% CI). Modern policies (SIEVE, S3-FIFO, W-TinyLFU, ARC) consistently beat LRU.">Zipf(0.9) MRC</button>
+          <button type="button" class="tab" data-chart="mrc_scan.svg" data-caption="Scan-polluted workload (70% hot 48 keys + 30% sequential 800-key scan). SIEVE and S3-FIFO strongly resist one-hit scan pollution.">Scan-Polluted MRC</button>
+          <button type="button" class="tab" data-chart="mrc_shift.svg" data-caption="Abrupt uniform working-set shift (disjoint 121-key sets). Honest negative finding: without popularity skew, SIEVE offers no edge over LRU/FIFO.">Working-Set Shift</button>
+          <button type="button" class="tab" data-chart="byte_vs_object.svg" data-caption="CDN-style variable object sizes (1 KB – 256 KB) + TTL expirations. Object Hit Ratio (solid) vs. Byte Hit Ratio (tinted) across budgets 256 KB – 4 MB.">Size &amp; TTL (OHR vs BHR)</button>
+        </div>
+
+        <div class="chart-card card">
+          <img id="activeChartImg" src="./charts/mrc_zipf.svg" alt="Benchmark chart" />
+          <p id="activeChartCaption" class="chart-caption">Skewed Zipf(0.9) workload (30,000 reqs × 5 seeds, mean ± 95% CI). Modern policies (SIEVE, S3-FIFO, W-TinyLFU, ARC) consistently beat LRU.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="threads" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Multi-Threaded Contention Benchmark</p>
+            <h2>Throughput &amp; p99 Latency (1–8 Threads)</h2>
+          </div>
+          <p class="sec-note">Shared cache (<code>cap=128</code>), 50,000 Zipf(0.9) ops/thread. <strong>LRU</strong> needs an exclusive <code>std::mutex</code> on every hit; <strong>SIEVE / Clock / FIFO</strong> use <code>std::shared_mutex</code> + atomic hit flags.</p>
+        </div>
+        <div class="chart-card card">
+          <img src="./charts/throughput_p99.svg" alt="Multi-threaded throughput and p99 latency chart" />
+        </div>
+        <div id="threadTableWrap" class="table-wrap card" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <section id="tables" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Reproducible CSV Explorer</p>
+            <h2>Full Multi-Seed Sweep Table</h2>
+          </div>
+          <div class="filter-inline">
+            <select id="tblTrace">
+              <option value="zipf_0.9">zipf_0.9</option>
+              <option value="scan_polluted">scan_polluted</option>
+              <option value="working_set_shift">working_set_shift</option>
+            </select>
+            <select id="tblCap">
+              <option value="16">cap = 16</option>
+              <option value="32">cap = 32</option>
+              <option value="64" selected>cap = 64</option>
+              <option value="128">cap = 128</option>
+              <option value="256">cap = 256</option>
+            </select>
+          </div>
+        </div>
+        <div id="sweepTableWrap" class="table-wrap card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by <strong>Hariprasanth T</strong> · All metrics measured directly by <code>cache_bench</code> (C++20) · MIT License · <a href="https://github.com/ihariprasanth/cache-eviction-bench" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="390" viewBox="0 0 820 390" style="background:#0c0c10;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px">
+  <rect x="0.5" y="0.5" width="819" height="389" rx="12" fill="#0c0c10" stroke="#27272a"/>
+  <text x="32" y="34" fill="#f4f4f5" font-size="16" font-weight="700">Variable Object Size &amp; TTL: Object vs. Byte Hit Ratio</text>
+  <text x="32" y="53" fill="#a1a1aa" font-size="11.5">Synthetic CDN Zipf(0.9) trace (30,000 requests, 400 objects, TTLs 150/500/1500/persistent)</text>
+  <line x1="64" y1="332.0" x2="786" y2="332.0" stroke="#27272a" stroke-dasharray="3,4"/>
+  <text x="54" y="336.0" fill="#a1a1aa" font-size="10.5" text-anchor="end">0.0</text>
+  <line x1="64" y1="282.0" x2="786" y2="282.0" stroke="#27272a" stroke-dasharray="3,4"/>
+  <text x="54" y="286.0" fill="#a1a1aa" font-size="10.5" text-anchor="end">0.2</text>
+  <line x1="64" y1="232.0" x2="786" y2="232.0" stroke="#27272a" stroke-dasharray="3,4"/>
+  <text x="54" y="236.0" fill="#a1a1aa" font-size="10.5" text-anchor="end">0.4</text>
+  <line x1="64" y1="182.0" x2="786" y2="182.0" stroke="#27272a" stroke-dasharray="3,4"/>
+  <text x="54" y="186.0" fill="#a1a1aa" font-size="10.5" text-anchor="end">0.6</text>
+  <line x1="64" y1="132.0" x2="786" y2="132.0" stroke="#27272a" stroke-dasharray="3,4"/>
+  <text x="54" y="136.0" fill="#a1a1aa" font-size="10.5" text-anchor="end">0.8</text>
+  <line x1="64" y1="82.0" x2="786" y2="82.0" stroke="#27272a" stroke-dasharray="3,4"/>
+  <text x="54" y="86.0" fill="#a1a1aa" font-size="10.5" text-anchor="end">1.0</text>
+  <rect x="78.0" y="296.5" width="13.6" height="35.5" fill="#71717a" rx="2"/>
+  <rect x="92.5" y="325.5" width="13.6" height="6.5" fill="#71717a" fill-opacity="0.45" stroke="#71717a" stroke-width="0.8" rx="2"/>
+  <rect x="107.1" y="295.3" width="13.6" height="36.7" fill="#f59e0b" rx="2"/>
+  <rect x="121.6" y="325.3" width="13.6" height="6.7" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="0.8" rx="2"/>
+  <rect x="136.2" y="294.8" width="13.6" height="37.2" fill="#38bdf8" rx="2"/>
+  <rect x="150.8" y="325.3" width="13.6" height="6.7" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="0.8" rx="2"/>
+  <rect x="165.3" y="294.8" width="13.6" height="37.2" fill="#ef4444" rx="2"/>
+  <rect x="179.9" y="325.3" width="13.6" height="6.7" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="0.8" rx="2"/>
+  <text x="136.2" y="352" fill="#d4d4d8" font-size="11" text-anchor="middle">256 KB</text>
+  <rect x="222.4" y="278.7" width="13.6" height="53.3" fill="#71717a" rx="2"/>
+  <rect x="237.0" y="315.7" width="13.6" height="16.3" fill="#71717a" fill-opacity="0.45" stroke="#71717a" stroke-width="0.8" rx="2"/>
+  <rect x="251.5" y="273.1" width="13.6" height="58.9" fill="#f59e0b" rx="2"/>
+  <rect x="266.1" y="314.9" width="13.6" height="17.1" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="0.8" rx="2"/>
+  <rect x="280.6" y="250.7" width="13.6" height="81.3" fill="#38bdf8" rx="2"/>
+  <rect x="295.2" y="312.3" width="13.6" height="19.7" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="0.8" rx="2"/>
+  <rect x="309.7" y="250.7" width="13.6" height="81.3" fill="#ef4444" rx="2"/>
+  <rect x="324.3" y="312.3" width="13.6" height="19.7" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="0.8" rx="2"/>
+  <text x="280.6" y="352" fill="#d4d4d8" font-size="11" text-anchor="middle">512 KB</text>
+  <rect x="366.8" y="256.4" width="13.6" height="75.6" fill="#71717a" rx="2"/>
+  <rect x="381.4" y="300.6" width="13.6" height="31.4" fill="#71717a" fill-opacity="0.45" stroke="#71717a" stroke-width="0.8" rx="2"/>
+  <rect x="395.9" y="245.8" width="13.6" height="86.2" fill="#f59e0b" rx="2"/>
+  <rect x="410.5" y="297.4" width="13.6" height="34.6" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="0.8" rx="2"/>
+  <rect x="425.0" y="218.8" width="13.6" height="113.2" fill="#38bdf8" rx="2"/>
+  <rect x="439.6" y="280.6" width="13.6" height="51.4" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="0.8" rx="2"/>
+  <rect x="454.1" y="218.8" width="13.6" height="113.2" fill="#ef4444" rx="2"/>
+  <rect x="468.7" y="280.6" width="13.6" height="51.4" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="0.8" rx="2"/>
+  <text x="425.0" y="352" fill="#d4d4d8" font-size="11" text-anchor="middle">1 MB</text>
+  <rect x="511.2" y="230.3" width="13.6" height="101.7" fill="#71717a" rx="2"/>
+  <rect x="525.8" y="280.7" width="13.6" height="51.3" fill="#71717a" fill-opacity="0.45" stroke="#71717a" stroke-width="0.8" rx="2"/>
+  <rect x="540.3" y="217.8" width="13.6" height="114.2" fill="#f59e0b" rx="2"/>
+  <rect x="554.9" y="274.0" width="13.6" height="58.0" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="0.8" rx="2"/>
+  <rect x="569.4" y="203.4" width="13.6" height="128.6" fill="#38bdf8" rx="2"/>
+  <rect x="584.0" y="266.0" width="13.6" height="66.0" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="0.8" rx="2"/>
+  <rect x="598.5" y="203.4" width="13.6" height="128.6" fill="#ef4444" rx="2"/>
+  <rect x="613.0" y="266.0" width="13.6" height="66.0" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="0.8" rx="2"/>
+  <text x="569.4" y="352" fill="#d4d4d8" font-size="11" text-anchor="middle">2 MB</text>
+  <rect x="655.6" y="200.1" width="13.6" height="131.9" fill="#71717a" rx="2"/>
+  <rect x="670.1" y="252.7" width="13.6" height="79.3" fill="#71717a" fill-opacity="0.45" stroke="#71717a" stroke-width="0.8" rx="2"/>
+  <rect x="684.7" y="189.6" width="13.6" height="142.4" fill="#f59e0b" rx="2"/>
+  <rect x="699.2" y="245.3" width="13.6" height="86.7" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="0.8" rx="2"/>
+  <rect x="713.8" y="191.8" width="13.6" height="140.2" fill="#38bdf8" rx="2"/>
+  <rect x="728.4" y="249.4" width="13.6" height="82.6" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="0.8" rx="2"/>
+  <rect x="742.9" y="191.8" width="13.6" height="140.2" fill="#ef4444" rx="2"/>
+  <rect x="757.5" y="249.4" width="13.6" height="82.6" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="0.8" rx="2"/>
+  <text x="713.8" y="352" fill="#d4d4d8" font-size="11" text-anchor="middle">4 MB</text>
+  <rect x="64" y="62" width="11" height="11" fill="#71717a" rx="2"/>
+  <text x="80" y="72" fill="#e4e4e7" font-size="11">FIFO</text>
+  <rect x="159" y="62" width="11" height="11" fill="#f59e0b" rx="2"/>
+  <text x="175" y="72" fill="#e4e4e7" font-size="11">LRU</text>
+  <rect x="254" y="62" width="11" height="11" fill="#38bdf8" rx="2"/>
+  <text x="270" y="72" fill="#e4e4e7" font-size="11">Clock</text>
+  <rect x="349" y="62" width="11" height="11" fill="#ef4444" rx="2"/>
+  <text x="365" y="72" fill="#e4e4e7" font-size="11">SIEVE</text>
+  <rect x="582" y="62" width="11" height="11" fill="#e4e4e7" rx="2"/>
+  <text x="598" y="72" fill="#a1a1aa" font-size="10.5">Solid = Object HR</text>
+  <rect x="698" y="62" width="11" height="11" fill="#e4e4e7" fill-opacity="0.4" stroke="#e4e4e7" rx="2"/>
+  <text x="714" y="72" fill="#a1a1aa" font-size="10.5">Tint = Byte HR</text>
+  <text x="425.0" y="374" fill="#a1a1aa" font-size="11.5" text-anchor="middle">Byte Capacity Budget (CDN workload w/ 1 KB – 256 KB objects + TTL)</text>
+  <text x="18" y="207.0" fill="#a1a1aa" font-size="11.5" text-anchor="middle" transform="rotate(-90 18 207.0)">Hit Ratio (higher is better)</text>
+</svg>
